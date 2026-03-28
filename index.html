@@ -1,562 +1,389 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Кофейня "Уютный уголок"</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Arial', sans-serif;
-        }
-        
-        body {
-            line-height: 1.6;
-            color: #333;
-            background-color: #f9f9f9;
-        }
-        
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        /* Шапка */
-        header {
-            background-color: #4a2c2a;
-            color: white;
-            padding: 1rem 0;
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        
-        .header-content {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-        }
-        
-        .logo span {
-            color: #d4a762;
-        }
-        
-        nav ul {
-            display: flex;
-            list-style: none;
-        }
-        
-        nav ul li {
-            margin-left: 1.5rem;
-        }
-        
-        nav ul li a {
-            color: white;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        nav ul li a:hover {
-            color: #d4a762;
-        }
-        
-        .header-contact {
-            display: flex;
-            align-items: center;
-        }
-        
-        .phone {
-            background-color: #d4a762;
-            color: #4a2c2a;
-            padding: 0.5rem 1rem;
-            border-radius: 4px;
-            font-weight: bold;
-            text-decoration: none;
-        }
-        
-        /* Герой-секция */
-        .hero {
-            background: linear-gradient(rgba(74, 44, 42, 0.7), rgba(74, 44, 42, 0.7)), 
-                        url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwMCIgaGVpZ2h0PSI2MDAiIHZpZXdCb3g9IjAgMCAxMDAwIDYwMCIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj4KPHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iNjAwIiBmaWxsPSIjZjVmNWY1Ii8+CjxwYXRoIGQ9Ik0wIDMwMEMwIDEzNC4zMTMgMTM0LjMxMyAwIDMwMCAwSDcwMEM4NjUuNjg3IDAgMTAwMCAxMzQuMzEzIDEwMDAgMzAwVjYwMEgwVjMwMFoiIGZpbGw9IiNkZThlOTAiLz4KPHBhdGggZD0iTTAgMzAwQzAgMTM0LjMxMyAxMzQuMzEzIDAgMzAwIDBINzAwQzg2NS42ODcgMCAxMDAwIDEzNC4zMTMgMTAwMCAzMDBWNjAwSDBWMzAwWiIgZmlsbD0iI2Q0YTc2MiIvPgo8L3N2Zz4K');
-            background-size: cover;
-            background-position: center;
-            color: white;
-            text-align: center;
-            padding: 8rem 0;
-        }
-        
-        .hero h1 {
-            font-size: 3rem;
-            margin-bottom: 1rem;
-        }
-        
-        .hero p {
-            font-size: 1.2rem;
-            max-width: 600px;
-            margin: 0 auto 2rem;
-        }
-        
-        .btn {
-            display: inline-block;
-            background-color: #d4a762;
-            color: #4a2c2a;
-            padding: 0.8rem 2rem;
-            border-radius: 4px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: background-color 0.3s;
-        }
-        
-        .btn:hover {
-            background-color: #c09552;
-        }
-        
-        /* О нас */
-        .about {
-            padding: 5rem 0;
-            background-color: white;
-        }
-        
-        .section-title {
-            text-align: center;
-            margin-bottom: 3rem;
-            color: #4a2c2a;
-        }
-        
-        .about-content {
-            display: flex;
-            align-items: center;
-            gap: 3rem;
-        }
-        
-        .about-text {
-            flex: 1;
-        }
-        
-        .about-image {
-            flex: 1;
-            height: 300px;
-            background-color: #f5f5f5;
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #999;
-        }
-        
-        /* Меню */
-        .menu {
-            padding: 5rem 0;
-            background-color: #f5f5f5;
-        }
-        
-        .menu-items {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-        
-        .menu-item {
-            background-color: white;
-            border-radius: 8px;
-            overflow: hidden;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-        
-        .menu-item:hover {
-            transform: translateY(-5px);
-        }
-        
-        .menu-item-image {
-            height: 200px;
-            background-color: #e9e9e9;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: #999;
-        }
-        
-        .menu-item-content {
-            padding: 1.5rem;
-        }
-        
-        .menu-item-title {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.5rem;
-        }
-        
-        .menu-item-price {
-            color: #d4a762;
-            font-weight: bold;
-        }
-        
-        /* Контакты */
-        .contacts {
-            padding: 5rem 0;
-            background-color: white;
-        }
-        
-        .contact-info {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
-        
-        .contact-item {
-            flex: 1;
-            min-width: 250px;
-            background-color: #f9f9f9;
-            padding: 1.5rem;
-            border-radius: 8px;
-        }
-        
-        .contact-item h3 {
-            color: #4a2c2a;
-            margin-bottom: 1rem;
-        }
-        
-        /* Форма */
-        .booking {
-            padding: 5rem 0;
-            background-color: #f5f5f5;
-        }
-        
-        .booking-form {
-            max-width: 600px;
-            margin: 0 auto;
-            background-color: white;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
-        }
-        
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-        
-        .form-group label {
-            display: block;
-            margin-bottom: 0.5rem;
-            font-weight: bold;
-        }
-        
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 0.8rem;
-            border: 1px solid #ddd;
-            border-radius: 4px;
-            font-size: 1rem;
-        }
-        
-        .form-group textarea {
-            height: 120px;
-            resize: vertical;
-        }
-        
-        /* Подвал */
-        footer {
-            background-color: #4a2c2a;
-            color: white;
-            padding: 3rem 0 1rem;
-        }
-        
-        .footer-content {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            gap: 2rem;
-            margin-bottom: 2rem;
-        }
-        
-        .footer-column {
-            flex: 1;
-            min-width: 200px;
-        }
-        
-        .footer-column h3 {
-            color: #d4a762;
-            margin-bottom: 1rem;
-        }
-        
-        .footer-column ul {
-            list-style: none;
-        }
-        
-        .footer-column ul li {
-            margin-bottom: 0.5rem;
-        }
-        
-        .footer-column ul li a {
-            color: white;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        
-        .footer-column ul li a:hover {
-            color: #d4a762;
-        }
-        
-        .footer-bottom {
-            text-align: center;
-            padding-top: 2rem;
-            border-top: 1px solid rgba(255,255,255,0.1);
-        }
-        
-        .footer-contact {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-        
-        @media (max-width: 768px) {
-            .header-content {
-                flex-direction: column;
-                gap: 1rem;
-            }
-            
-            nav ul {
-                flex-wrap: wrap;
-                justify-content: center;
-            }
-            
-            .about-content {
-                flex-direction: column;
-            }
-            
-            .hero h1 {
-                font-size: 2rem;
-            }
-        }
-    </style>
-</head>
-<body>
-    <!-- Шапка -->
-    <header>
-        <div class="container">
-            <div class="header-content">
-                <div class="logo">Кофейня <span>Уютный уголок</span></div>
-                <nav>
-                    <ul>
-                        <li><a href="#about">О нас</a></li>
-                        <li><a href="#menu">Меню</a></li>
-                        <li><a href="#contacts">Контакты</a></li>
-                        <li><a href="#booking">Забронировать</a></li>
-                    </ul>
-                </nav>
-                <div class="header-contact">
-                    <a href="tel:+79991234567" class="phone">+7 (999) 123-45-67</a>
-                </div>
-            </div>
-        </div>
-    </header>
-
-    <!-- Герой-секция -->
-    <section class="hero">
-        <div class="container">
-            <h1>Насладитесь идеальным кофе</h1>
-            <p>Приготовленный с любовью в уютной атмосфере нашего заведения</p>
-            <a href="#menu" class="btn">Посмотреть меню</a>
-        </div>
-    </section>
-
-    <!-- О нас -->
-    <section id="about" class="about">
-        <div class="container">
-            <h2 class="section-title">О нашей кофейне</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>Мы - семейная кофейня, которая уже более 5 лет радует гостей качественным кофе и домашней выпечкой. Наши бариста проходят специальное обучение и знают, как приготовить идеальный напиток именно для вас.</p>
-                    <p>Мы тщательно отбираем зерна от проверенных поставщиков и обжариваем их с учетом всех нюансов, чтобы сохранить насыщенный вкус и аромат.</p>
-                    <p>В нашей кофейне вы можете не только насладиться прекрасным кофе, но и поработать в уютной атмосфере, пообщаться с друзьями или просто отдохнуть за хорошей книгой.</p>
-                </div>
-                <div class="about-image">
-                    [Изображение интерьера кофейни]
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Меню -->
-    <section id="menu" class="menu">
-        <div class="container">
-            <h2 class="section-title">Наше меню</h2>
-            <div class="menu-items">
-                <div class="menu-item">
-                    <div class="menu-item-image">[Фото эспрессо]</div>
-                    <div class="menu-item-content">
-                        <div class="menu-item-title">
-                            <h3>Эспрессо</h3>
-                            <span class="menu-item-price">250 ₽</span>
-                        </div>
-                        <p>Классический крепкий кофе с насыщенным вкусом и ароматом</p>
-                    </div>
-                </div>
-                <div class="menu-item">
-                    <div class="menu-item-image">[Фото капучино]</div>
-                    <div class="menu-item-content">
-                        <div class="menu-item-title">
-                            <h3>Капучино</h3>
-                            <span class="menu-item-price">320 ₽</span>
-                        </div>
-                        <p>Идеальное сочетание эспрессо, молока и молочной пенки</p>
-                    </div>
-                </div>
-                <div class="menu-item">
-                    <div class="menu-item-image">[Фото латте]</div>
-                    <div class="menu-item-content">
-                        <div class="menu-item-title">
-                            <h3>Латте</h3>
-                            <span class="menu-item-price">350 ₽</span>
-                        </div>
-                        <p>Нежный кофейный напиток с большим количеством молока</p>
-                    </div>
-                </div>
-                <div class="menu-item">
-                    <div class="menu-item-image">[Фото выпечки]</div>
-                    <div class="menu-item-content">
-                        <div class="menu-item-title">
-                            <h3>Круассан</h3>
-                            <span class="menu-item-price">180 ₽</span>
-                        </div>
-                        <p>Свежая слоеная выпечка с шоколадной или миндальной начинкой</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Контакты -->
-    <section id="contacts" class="contacts">
-        <div class="container">
-            <h2 class="section-title">Контакты</h2>
-            <div class="contact-info">
-                <div class="contact-item">
-                    <h3>Адрес</h3>
-                    <p>г. Москва, ул. Кофейная, д. 15</p>
-                    <p>Ближайшее метро: Кофейная</p>
-                </div>
-                <div class="contact-item">
-                    <h3>Часы работы</h3>
-                    <p>Пн-Пт: 8:00 - 22:00</p>
-                    <p>Сб-Вс: 9:00 - 23:00</p>
-                </div>
-                <div class="contact-item">
-                    <h3>Контакты</h3>
-                    <p>Телефон: +7 (999) 123-45-67</p>
-                    <p>Email: info@cozycorner.ru</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Форма заявки -->
-    <section id="booking" class="booking">
-        <div class="container">
-            <h2 class="section-title">Забронировать столик</h2>
-            <div class="booking-form">
-                <form id="reservation-form">
-                    <div class="form-group">
-                        <label for="name">Ваше имя</label>
-                        <input type="text" id="name" name="name" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="phone">Телефон</label>
-                        <input type="tel" id="phone" name="phone" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email">
-                    </div>
-                    <div class="form-group">
-                        <label for="date">Дата</label>
-                        <input type="date" id="date" name="date" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="time">Время</label>
-                        <input type="time" id="time" name="time" required>
-                    </div>
-                    <div class="form-group">
-                        <label for="guests">Количество гостей</label>
-                        <select id="guests" name="guests" required>
-                            <option value="1">1 человек</option>
-                            <option value="2">2 человека</option>
-                            <option value="3">3 человека</option>
-                            <option value="4">4 человека</option>
-                            <option value="5">5+ человек</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Дополнительные пожелания</label>
-                        <textarea id="message" name="message"></textarea>
-                    </div>
-                    <button type="submit" class="btn" style="width: 100%;">Забронировать</button>
-                </form>
-            </div>
-        </div>
-    </section>
-
-    <!-- Подвал -->
-    <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-column">
-                    <h3>Кофейня "Уютный уголок"</h3>
-                    <p>Мы создаем уютную атмосферу и готовим лучший кофе в городе. Приходите к нам за хорошим настроением!</p>
-                </div>
-                <div class="footer-column">
-                    <h3>Меню</h3>
-                    <ul>
-                        <li><a href="#menu">Кофе</a></li>
-                        <li><a href="#menu">Чай</a></li>
-                        <li><a href="#menu">Выпечка</a></li>
-                        <li><a href="#menu">Десерты</a></li>
-                    </ul>
-                </div>
-                <div class="footer-column">
-                    <h3>Контакты</h3>
-                    <ul>
-                        <li>г. Москва, ул. Кофейная, д. 15</li>
-                        <li>Пн-Пт: 8:00 - 22:00</li>
-                        <li>Сб-Вс: 9:00 - 23:00</li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <div class="footer-contact">
-                    <a href="tel:+79991234567" class="phone">+7 (999) 123-45-67</a>
-                    <a href="mailto:info@cozycorner.ru">info@cozycorner.ru</a>
-                </div>
-                <p>&copy; 2023 Кофейня "Уютный уголок". Все права защищены.</p>
-            </div>
-        </div>
-    </footer>
-
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Atelier Cuir — кожаные изделия ручной работы</title>
+    <meta
+      name="description"
+      content="Премиальные кожаные изделия ручной работы: ремни, кошельки, кардхолдеры, обложки, ключницы и персональные заказы."
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
     <script>
-        // Обработка формы бронирования
-        document.getElementById('reservation-form').addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Спасибо! Ваша заявка отправлена. Мы свяжемся с вами в ближайшее время для подтверждения бронирования.');
-            this.reset();
-        });
-        
-        // Установка минимальной даты для бронирования (сегодня)
-        const today = new Date().toISOString().split('T')[0];
-        document.getElementById('date').min = today;
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              leather: {
+                50: '#f8f3ed',
+                100: '#ede1d0',
+                200: '#dcc3a1',
+                300: '#c69a74',
+                400: '#aa744f',
+                500: '#8f5738',
+                600: '#71412c',
+                700: '#573224',
+                800: '#3a241c',
+                900: '#1e1715'
+              },
+              graphite: '#1f2429',
+              sand: '#d2b48c'
+            },
+            boxShadow: {
+              glow: '0 20px 60px rgba(20, 12, 8, 0.35)'
+            },
+            keyframes: {
+              float: {
+                '0%, 100%': { transform: 'translateY(0px)' },
+                '50%': { transform: 'translateY(-8px)' }
+              },
+              fadeInUp: {
+                '0%': { opacity: 0, transform: 'translateY(24px)' },
+                '100%': { opacity: 1, transform: 'translateY(0)' }
+              }
+            },
+            animation: {
+              float: 'float 5s ease-in-out infinite',
+              fadeInUp: 'fadeInUp 900ms ease forwards'
+            }
+          }
+        }
+      };
     </script>
-</body>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  </head>
+  <body class="bg-leather-900 text-leather-50 antialiased selection:bg-leather-300 selection:text-leather-900">
+    <div id="root"></div>
+
+    <script type="text/babel">
+      const products = [
+        {
+          title: 'Ремни',
+          text: 'Классические и casual-модели из цельной кожи с ручной обработкой уреза и надежной фурнитурой.',
+          price: 'от 9 500 ₽'
+        },
+        {
+          title: 'Кошельки',
+          text: 'Лаконичные форматы без лишнего объема: премиальная кожа, ровный шов и продуманная эргономика.',
+          price: 'от 11 000 ₽'
+        },
+        {
+          title: 'Кардхолдеры',
+          text: 'Тонкие и практичные аксессуары для карт и наличных, выполненные в минималистичном стиле.',
+          price: 'от 7 000 ₽'
+        },
+        {
+          title: 'Обложки для документов',
+          text: 'Статусные обложки для паспорта и автодокументов, которые защищают и подчеркивают вкус владельца.',
+          price: 'от 8 500 ₽'
+        },
+        {
+          title: 'Ключницы',
+          text: 'Компактные и долговечные решения для ежедневного использования с безупречным тактильным ощущением.',
+          price: 'от 6 500 ₽'
+        },
+        {
+          title: 'Подарочные аксессуары',
+          text: 'Именные наборы и корпоративные подарки с тиснением, упаковкой и вниманием к каждой детали.',
+          price: 'от 12 000 ₽'
+        },
+        {
+          title: 'Индивидуальный заказ',
+          text: 'Проектируем изделие по вашим задачам: формат, цвет, нитка, фурнитура, персонализация.',
+          price: 'по запросу'
+        }
+      ];
+
+      const benefits = [
+        'Ручная работа без конвейера: каждое изделие проходит мастерскую сборку от кроя до финиша.',
+        'Материалы премиум-класса: натуральная кожа full-grain и проверенная металлическая фурнитура.',
+        'Персонализация под владельца: размеры, оттенки, тиснение и внутренние элементы под ваш сценарий.',
+        'Прозрачные сроки и контроль качества: вы понимаете этапы изготовления и получаете результат, который служит годами.'
+      ];
+
+      const gallery = new Array(6).fill(0).map((_, i) => ({
+        title: `Фото изделия ${i + 1}`,
+        subtitle: 'Место под реальную фотографию'
+      }));
+
+      const reviews = [
+        {
+          name: 'Андрей М., предприниматель',
+          text: 'Заказывал ремень и кардхолдер в одном стиле. Качество на уровне европейских брендов, но с индивидуальным подходом и без компромиссов.'
+        },
+        {
+          name: 'Екатерина Л., арт-директор',
+          text: 'Люблю вещи с характером. В этом ателье не просто делают аксессуары, а создают предметы, которые приятно держать в руках каждый день.'
+        },
+        {
+          name: 'Дмитрий С., руководитель отдела продаж',
+          text: 'Подарочные аксессуары для команды сделали вовремя и очень аккуратно. Отличная коммуникация, достойный сервис и сильный визуальный результат.'
+        }
+      ];
+
+      const faq = [
+        {
+          q: 'Сколько занимает изготовление?',
+          a: 'Обычно от 5 до 14 дней в зависимости от сложности изделия и загруженности мастерской. Срок фиксируется перед стартом работы.'
+        },
+        {
+          q: 'Можно ли выбрать цвет и тип кожи?',
+          a: 'Да, перед заказом вы получаете подборку доступных вариантов: оттенки, фактуры, типы кожи и фурнитуры.'
+        },
+        {
+          q: 'Делаете ли вы тиснение и персонализацию?',
+          a: 'Да, мы выполняем инициализацию, логотипы и монограммы. Это особенно востребовано для подарков и корпоративных заказов.'
+        },
+        {
+          q: 'Как ухаживать за изделиями?',
+          a: 'Каждый заказ сопровождаем рекомендациями по уходу. При необходимости подскажем средства и частоту обработки под ваш тип кожи.'
+        }
+      ];
+
+      const App = () => (
+        <div>
+          <header className="sticky top-0 z-40 border-b border-leather-700/60 bg-leather-900/80 backdrop-blur">
+            <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4 lg:px-8">
+              <a href="#hero" className="text-lg font-semibold tracking-[0.18em] uppercase text-leather-100">Atelier Cuir</a>
+              <nav className="hidden gap-6 text-sm text-leather-200 md:flex">
+                {['О мастере', 'Изделия', 'Галерея', 'FAQ', 'Контакты'].map((item) => (
+                  <a key={item} href={`#${item.toLowerCase().replaceAll(' ', '-')}`} className="transition hover:text-sand">
+                    {item}
+                  </a>
+                ))}
+              </nav>
+              <a href="#заявка" className="rounded-full border border-leather-400 px-4 py-2 text-sm transition hover:bg-leather-700">
+                Оставить заявку
+              </a>
+            </div>
+          </header>
+
+          <main>
+            <section id="hero" className="relative overflow-hidden border-b border-leather-700/40 bg-gradient-to-br from-leather-900 via-leather-800 to-graphite">
+              <div className="absolute -top-20 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-leather-300/20 blur-3xl" />
+              <div className="mx-auto grid max-w-7xl gap-10 px-6 py-20 lg:grid-cols-2 lg:px-8 lg:py-24">
+                <div className="animate-fadeInUp">
+                  <p className="mb-4 text-sm uppercase tracking-[0.22em] text-leather-200">кожаная мастерская ручной работы</p>
+                  <h1 className="mb-6 text-4xl font-semibold leading-tight text-leather-50 sm:text-5xl">
+                    Аксессуары, которые подчеркивают ваш статус — без громких слов, через качество деталей.
+                  </h1>
+                  <p className="mb-8 max-w-xl text-leather-200">
+                    Создаем премиальные изделия из натуральной кожи для тех, кто выбирает вещи с характером: ремни, кошельки,
+                    кардхолдеры, обложки и персональные заказы под ваш стиль жизни.
+                  </p>
+                  <div className="flex flex-wrap gap-4">
+                    <a href="#заявка" className="rounded-full bg-sand px-6 py-3 font-medium text-leather-900 transition hover:bg-leather-200">
+                      Обсудить заказ
+                    </a>
+                    <a href="#галерея" className="rounded-full border border-leather-400 px-6 py-3 text-leather-100 transition hover:border-sand hover:text-sand">
+                      Смотреть работы
+                    </a>
+                  </div>
+                </div>
+                <div className="animate-float rounded-3xl border border-leather-600/60 bg-leather-800/40 p-6 shadow-glow">
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div className="h-52 rounded-2xl border border-dashed border-leather-400/40 bg-gradient-to-br from-leather-700/60 to-leather-900/20 p-3 text-xs text-leather-200">
+                      [Фото мастерской]
+                    </div>
+                    <div className="h-52 rounded-2xl border border-dashed border-leather-400/40 bg-gradient-to-br from-leather-700/60 to-leather-900/20 p-3 text-xs text-leather-200">
+                      [Фото процесса]
+                    </div>
+                    <div className="h-52 rounded-2xl border border-dashed border-leather-400/40 bg-gradient-to-br from-leather-700/60 to-leather-900/20 p-3 text-xs text-leather-200 sm:col-span-2">
+                      [Фото готового изделия]
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </section>
+
+            <section id="о-мастере" className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+              <div className="grid gap-8 lg:grid-cols-2">
+                <div className="rounded-3xl border border-leather-700 bg-leather-800/40 p-8">
+                  <p className="mb-3 text-sm uppercase tracking-[0.2em] text-leather-300">О мастере</p>
+                  <h2 className="mb-4 text-3xl font-semibold">Ремесло, выверенное опытом</h2>
+                  <p className="mb-4 text-leather-200">
+                    Я работаю с кожей более 10 лет и создаю изделия, которые становятся частью образа владельца. Для меня важно,
+                    чтобы вещь не просто выглядела дорого, а служила долго и становилась только выразительнее со временем.
+                  </p>
+                  <p className="text-leather-200">
+                    В мастерской нет случайных решений: ручной крой, аккуратная прошивка, финишная обработка и контроль каждой
+                    детали перед передачей клиенту.
+                  </p>
+                </div>
+                <div className="rounded-3xl border border-dashed border-leather-500/60 bg-gradient-to-br from-leather-700/60 to-graphite p-8 text-leather-200">
+                  <p className="mb-2 text-xs uppercase tracking-[0.2em]">Место под портрет мастера</p>
+                  <p className="text-sm">Добавьте реальную фотографию мастера в мастерской для усиления доверия и личного бренда.</p>
+                </div>
+              </div>
+            </section>
+
+            <section id="изделия" className="border-y border-leather-700/40 bg-leather-800/30 px-6 py-16 lg:px-8">
+              <div className="mx-auto max-w-7xl">
+                <h2 className="mb-3 text-3xl font-semibold">Изделия</h2>
+                <p className="mb-8 max-w-3xl text-leather-200">Коллекция и индивидуальные заказы для повседневного использования, делового образа и подарков со смыслом.</p>
+                <div className="grid gap-5 md:grid-cols-2 xl:grid-cols-3">
+                  {products.map((product) => (
+                    <article key={product.title} className="group rounded-2xl border border-leather-700 bg-leather-900/50 p-6 transition duration-300 hover:-translate-y-1 hover:border-sand/80 hover:shadow-glow">
+                      <div className="mb-4 h-40 rounded-xl border border-dashed border-leather-500/50 bg-gradient-to-br from-leather-700/60 to-leather-900 p-3 text-xs text-leather-300">
+                        [Фото: {product.title}]
+                      </div>
+                      <h3 className="mb-2 text-xl font-medium">{product.title}</h3>
+                      <p className="mb-4 text-sm text-leather-200">{product.text}</p>
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm text-leather-300">{product.price}</span>
+                        <a href="#заявка" className="text-sm text-sand transition group-hover:text-leather-200">Заказать →</a>
+                      </div>
+                    </article>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section id="почему-выбирают-нас" className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+              <h2 className="mb-8 text-3xl font-semibold">Почему выбирают нас</h2>
+              <div className="grid gap-4 md:grid-cols-2">
+                {benefits.map((item, idx) => (
+                  <div key={idx} className="rounded-2xl border border-leather-700 bg-leather-800/40 p-6">
+                    <p className="text-leather-100">{item}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section id="галерея" className="border-y border-leather-700/40 bg-gradient-to-b from-leather-900 to-leather-800/80 px-6 py-16 lg:px-8">
+              <div className="mx-auto max-w-7xl">
+                <h2 className="mb-3 text-3xl font-semibold">Галерея работ</h2>
+                <p className="mb-8 text-leather-200">Здесь будут реальные фотографии изделий: фактура кожи, шов, фурнитура, упаковка и детали вблизи.</p>
+                <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+                  {gallery.map((item, idx) => (
+                    <div key={idx} className="group h-64 rounded-2xl border border-dashed border-leather-500/50 bg-leather-700/30 p-4 transition hover:border-sand/70 hover:bg-leather-700/40">
+                      <p className="text-sm text-leather-100">{item.title}</p>
+                      <p className="mt-1 text-xs text-leather-300">{item.subtitle}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section id="как-заказать" className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+              <h2 className="mb-8 text-3xl font-semibold">Как заказать</h2>
+              <div className="grid gap-4 md:grid-cols-4">
+                {[
+                  'Оставьте заявку через форму, Telegram или WhatsApp.',
+                  'Согласуем задачу, материалы, сроки и стоимость.',
+                  'Изготовим изделие вручную и покажем результат перед отправкой.',
+                  'Передадим заказ удобным способом с рекомендациями по уходу.'
+                ].map((step, i) => (
+                  <div key={i} className="rounded-2xl border border-leather-700 bg-leather-800/40 p-5">
+                    <p className="mb-2 text-xs uppercase tracking-[0.2em] text-leather-300">Шаг {i + 1}</p>
+                    <p>{step}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+
+            <section id="отзывы" className="border-y border-leather-700/40 bg-leather-800/30 px-6 py-16 lg:px-8">
+              <div className="mx-auto max-w-7xl">
+                <h2 className="mb-8 text-3xl font-semibold">Отзывы клиентов</h2>
+                <div className="grid gap-5 lg:grid-cols-3">
+                  {reviews.map((review) => (
+                    <blockquote key={review.name} className="rounded-2xl border border-leather-700 bg-leather-900/50 p-6">
+                      <p className="mb-4 text-leather-100">“{review.text}”</p>
+                      <footer className="text-sm text-leather-300">{review.name}</footer>
+                    </blockquote>
+                  ))}
+                </div>
+              </div>
+            </section>
+
+            <section id="faq" className="mx-auto max-w-7xl px-6 py-16 lg:px-8">
+              <h2 className="mb-8 text-3xl font-semibold">FAQ</h2>
+              <div className="space-y-4">
+                {faq.map((item) => (
+                  <details key={item.q} className="rounded-2xl border border-leather-700 bg-leather-800/40 p-5 open:border-sand/60">
+                    <summary className="cursor-pointer list-none pr-6 font-medium">{item.q}</summary>
+                    <p className="mt-3 text-leather-200">{item.a}</p>
+                  </details>
+                ))}
+              </div>
+            </section>
+
+            <section id="контакты" className="border-t border-leather-700/40 bg-leather-800/30 px-6 py-16 lg:px-8">
+              <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-2">
+                <div>
+                  <h2 className="mb-4 text-3xl font-semibold">Контакты</h2>
+                  <p className="mb-6 text-leather-200">Мастерская работает по предварительной заявке. Напишите удобным способом — ответим и предложим оптимальное решение под ваш запрос.</p>
+                  <ul className="space-y-2 text-leather-100">
+                    <li>Телефон: +7 (999) 555-48-21</li>
+                    <li>Email: ateliercuir@mail.ru</li>
+                    <li>Telegram: @ateliercuir</li>
+                    <li>WhatsApp: +7 (999) 555-48-21</li>
+                    <li>Город: Москва</li>
+                  </ul>
+                </div>
+                <form id="заявка" className="rounded-3xl border border-leather-700 bg-leather-900/50 p-6">
+                  <h3 className="mb-4 text-2xl font-medium">Оставить заявку</h3>
+                  <div className="grid gap-4">
+                    <input className="rounded-xl border border-leather-600 bg-leather-800 px-4 py-3 outline-none ring-sand transition focus:ring-2" placeholder="Ваше имя" required />
+                    <input className="rounded-xl border border-leather-600 bg-leather-800 px-4 py-3 outline-none ring-sand transition focus:ring-2" placeholder="Телефон или Telegram" required />
+                    <select className="rounded-xl border border-leather-600 bg-leather-800 px-4 py-3 outline-none ring-sand transition focus:ring-2">
+                      <option>Интересует изделие</option>
+                      <option>Ремень</option>
+                      <option>Кошелек</option>
+                      <option>Кардхолдер</option>
+                      <option>Обложка для документов</option>
+                      <option>Ключница</option>
+                      <option>Подарочный аксессуар</option>
+                      <option>Индивидуальный заказ</option>
+                    </select>
+                    <textarea rows="4" className="rounded-xl border border-leather-600 bg-leather-800 px-4 py-3 outline-none ring-sand transition focus:ring-2" placeholder="Опишите пожелания: размер, цвет, персонализация, срок"></textarea>
+                    <button className="rounded-full bg-sand px-6 py-3 font-medium text-leather-900 transition hover:bg-leather-200">Отправить заявку</button>
+                    <p className="text-xs text-leather-300">Нажимая кнопку, вы соглашаетесь на обработку персональных данных.</p>
+                  </div>
+                </form>
+              </div>
+            </section>
+          </main>
+
+          <footer className="border-t border-leather-700/40 bg-leather-900 px-6 py-8 text-sm text-leather-300 lg:px-8">
+            <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-3 sm:flex-row sm:items-center">
+              <p>© 2026 Atelier Cuir. Кожаные изделия ручной работы.</p>
+              <p>Сделано с уважением к материалу, форме и человеку.</p>
+            </div>
+          </footer>
+
+          <div className="fixed bottom-5 right-5 z-50 flex flex-col gap-3">
+            <a
+              href="https://t.me/ateliercuir"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border border-leather-400 bg-graphite px-4 py-3 text-sm text-leather-50 shadow-glow transition hover:-translate-y-0.5 hover:border-sand"
+            >
+              Telegram
+            </a>
+            <a
+              href="https://wa.me/79995554821"
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full border border-leather-400 bg-graphite px-4 py-3 text-sm text-leather-50 shadow-glow transition hover:-translate-y-0.5 hover:border-sand"
+            >
+              WhatsApp
+            </a>
+          </div>
+        </div>
+      );
+
+      ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+
+      document.addEventListener('submit', (e) => {
+        if (e.target && e.target.id === 'заявка') {
+          e.preventDefault();
+          alert('Спасибо! Заявка отправлена. Мы свяжемся с вами для уточнения деталей заказа.');
+          e.target.reset();
+        }
+      });
+    </script>
+  </body>
 </html>
